@@ -1,11 +1,7 @@
-name: Run Selenium-Cucumber Tests on Selenium Grid
+name: Run Selenium-Cucumber Tests
 
 on:
-  workflow_dispatch:  # Manual trigger
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+  workflow_dispatch:  # Manual trigger only
 
 jobs:
   test:
@@ -24,28 +20,29 @@ jobs:
           --health-retries 5
 
     steps:
-      - name: Checkout repository
+      - name: Checkout repo
         uses: actions/checkout@v4
 
       - name: Set up Java
         uses: actions/setup-java@v3
         with:
-          java-version: 17
           distribution: temurin
+          java-version: 17
 
-      - name: Cache Maven packages
-        uses: actions/cache@v3
+      - name: Build project
+        run: mvn clean install -DskipTests
+
+      - name: Run Selenium-Cucumber tests
+        run: mvn test -DGRID_URL=http://localhost:4444/wd/hub
+
+      - name: Upload Cucumber Report
+        uses: actions/upload-artifact@v4
         with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
-          restore-keys: |
-            ${{ runner.os }}-maven-
+          name: cucumber-report
+          path: target/cucumber-reports.html
 
-      - name: Build and run tests
-        run: mvn clean test -DGRID_URL=http://localhost:4444/wd/hub
-
-      - name: Upload Extent and Cucumber Reports
-        uses: actions/upload-artifact@v3
+      - name: Upload Extent Report
+        uses: actions/upload-artifact@v4
         with:
-          name: test-reports
-          path: target/*.html
+          name: extent-report
+          path: target/extent-reports/
