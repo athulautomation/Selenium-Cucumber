@@ -46,25 +46,28 @@ This project is a **Selenium + Cucumber** automation framework for web applicati
    cd Selenium-Cucumber
 2. Build the project:
    mvn clean install -DskipTests
-3. Running Tests Locally:
+## Running Tests Locally:
    mvn test
+   
    Reports will be generated in:
+   
   Cucumber: target/cucumber-reports.html
+  
   Extent: target/extent-reports/
-4. Running Tests on Selenium Grid
+## Running Tests on Selenium Grid
   Start Selenium Grid (Hub + Node) or use the standalone container:
   docker run -d -p 4444:4444 selenium/standalone-chrome:latest
   Run tests pointing to Grid URL:
   mvn test -DGRID_URL=http://localhost:4444/wd/hub
-5. Reports
+## Reports
   Cucumber Report: target/cucumber-reports.html
   Extent Report: target/extent-reports/
   You can upload these reports as artifacts in CI/CD pipelines for analysis.
-6. GitHub Actions Workflow  
+## GitHub Actions Workflow  
   Workflow triggers: manual only (workflow_dispatch)
   Selenium Grid runs as a service container in the workflow.
   Example workflow file: .github/workflows/selenium-cucumber.yml
-7. Contributing
+## Contributing
   Fork the repository
   Create a new branch (git checkout -b feature/YourFeature)
   Commit your changes (git commit -m "Add your feature")
